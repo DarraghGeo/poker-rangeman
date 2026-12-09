@@ -1,6 +1,6 @@
 // A board classified once by poker-extval's core: every combo's flag words (lo, hi), made-hand strength
 // (10 royal flush ... 1 high card), score (higher wins, equal ties) and, on demand, whether its made hand uses a hole
-// card and its key and kicker cards. Cached per board and street. Needs poker-extval 6.0.0-beta.5+ loaded (load.js).
+// card and its key and kicker cards. Cached per board and street. Needs poker-extval 6.1+ loaded (load.js).
 
 import { COMBO_COUNT, HAND_STRINGS, cardIndex } from './cards.js';
 import { loaded } from './load.js';

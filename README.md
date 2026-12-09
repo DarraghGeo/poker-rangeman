@@ -2,10 +2,9 @@
 
 A JavaScript library for parsing, managing, filtering and analysing poker hand ranges: range notation, dead cards, how a range hits a board, equity against another range, hand strength rankings and blockers. Hand evaluation uses [poker-extval](https://github.com/DarraghGeo/poker-extval); equity uses [poker-bitvaljs](https://github.com/DarraghGeo/poker-bitvaljs).
 
-> **Version 4 beta.** A rewrite for speed: per-hand equity and range-vs-range reports in milliseconds, board filters
+> **Version 4.** A rewrite for speed: per-hand equity and range-vs-range reports in milliseconds, board filters
 > on every combo at once, synchronous equity, and a new typed-array [core API](#core-api). All equity comes from
-> poker-bitvaljs; hand evaluation from poker-extval 6. The `RangeManager` API keeps 3.8's methods and options. Install
-> it with `npm install poker-rangeman@beta`; see [Version 4](#version-4) and [BENCHMARKS.md](BENCHMARKS.md).
+> poker-bitvaljs; hand evaluation from poker-extval 6. The `RangeManager` API keeps 3.8's methods and options. See [Version 4](#version-4) and [BENCHMARKS.md](BENCHMARKS.md).
 
 ## Table of Contents
 
@@ -56,7 +55,7 @@ Version 4 keeps the `RangeManager` API (now the compatibility layer) and rewrite
 
 [BENCHMARKS.md](BENCHMARKS.md) has the full table (`npm run bench`). Some timings (Node 22, one thread):
 
-| Operation | 4.0 beta | 3.8.0, for scale |
+| Operation | 4.0 | 3.8.0, for scale |
 | --- | --- | --- |
 | `getEquity` per hand, flop (174 vs 202 combos) | 16 ms | about 0.5–0.7 s |
 | `getEquity` per hand, flop (about 570 combos each) | 38 ms | about 4–6 s |
@@ -238,15 +237,18 @@ that inspected internals. What changed:
   `isBackdoorStraightDraw` and `isBackdoorComboDraw` appear in `getObject()`/`evaluateHand()` evaluations,
   `breakdown()` and `compare().flags`, and work as criteria ('Nut Flush Draw', 'Nut Backdoor Flush Draw',
   'Double Gutshot', 'Backdoor Straight Draw', 'Backdoor Combo Draw'). Nothing else in those results changes.
-- **Dependencies**: poker-bitvaljs 1.12, and poker-extval as a **peer dependency** (`^6.0.0`), so an app has
+- **poker-extval 6.1** (poker-rangeman 4.1): on a paired board, a two pair made of the board's pair plus a pair
+  that uses a hole card also holds that pair's label, so 'Bottom Pair' takes A-5 on 9-9-5 and 'Overpair' K-K
+  there (and 'Middling Pair' 7-7). The new `isBoardPaired` flag appears in evaluations and `breakdown()`, and works as
+  a criterion ('Board Paired') with `makesHand` (never `hitsHand`, as its key cards are board cards). Hand classes are unchanged: those hands are still `twoPair`.
+- **Dependencies**: poker-bitvaljs 1.12, and poker-extval as a **peer dependency** (`^6.1.0`), so an app has
   one copy of it. npm 7+ installs it automatically; with other package managers, install `poker-extval` yourself.
-  poker-rangeman reads its flags through poker-extval's own `hasFlag()`, so later betas' layout changes don't break it.
+  poker-rangeman reads its flags through poker-extval's own `hasFlag()`, so later layout changes don't break it.
 
 ## Installation
 
 ```bash
-npm install poker-rangeman        # 3.8 (latest release)
-npm install poker-rangeman@beta   # 4.0 beta
+npm install poker-rangeman
 ```
 
 The library uses ES modules and requires Node.js 20.19+ or 22.13+ (the versions poker-extval supports). It's available on [npm](https://www.npmjs.com/package/poker-rangeman).
@@ -1689,7 +1691,7 @@ import { Range, Board, type Matchup } from 'poker-rangeman/core';
   - otherwise bumps the patch past npm's latest and commits the bump back to `main`.
 
   It then tags the release `v<version>` and publishes with npm trusted publishing (no stored token, with provenance). It can also be started by hand from the Actions tab.
-- **Betas** come from the `rewrite/v4` branch the same way. Its versions are prereleases (`4.0.0-beta.0`); each release bumps the last number when needed and publishes under npm's `beta` tag, so `npm install poker-rangeman` keeps installing the latest release from `main`. The workflow refuses a prerelease version on `main` and a release version on the beta branch.
+- Only `main` publishes, always under npm's `latest` tag; the workflow refuses a prerelease version such as `4.1.0-beta.0`.
 - **Browser and benchmarks**: `npm run test:browser` runs the browser check (needs a Playwright Chromium); `npm run bench` times the main operations (`-- --write` saves BENCHMARKS.md).
 
 ## License
