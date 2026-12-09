@@ -39,9 +39,11 @@ export type CriterionName =
   | 'Top Three Of A Kind' | 'Middle Three Of A Kind' | 'Bottom Three Of A Kind'
   | 'Flush Draw' | 'Backdoor Flush Draw' | 'Open Ended Straight Draw' | 'Inside Straight Draw'
   | 'Straight Draw' | 'Combo Draw'
+  | 'Nut Flush Draw' | 'Nut Backdoor Flush Draw' | 'Double Gutshot' | 'Backdoor Straight Draw' | 'Backdoor Combo Draw'
   | 'Straight Wheel' | 'Open Ended Straight Draw Wheel' | 'Inside Straight Draw Wheel'
   | 'Overcard' | 'Two Overcards' | 'Overcard And Middle Card' | 'Overcard And Undercard'
-  | 'Two Middle Cards' | 'Middle And Undercard' | 'Two Undercards';
+  | 'Two Middle Cards' | 'Middle And Undercard' | 'Two Undercards'
+  | 'Board Paired';
 
 /** A criterion: a display name, a flag, or 'isOverpair' (the earlier name of isOverPair). */
 export type Criterion = CriterionName | Flag | 'isOverpair';

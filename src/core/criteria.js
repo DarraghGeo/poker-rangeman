@@ -28,7 +28,9 @@ export const CRITERIA_MAPPING = {
   'Overcard': 'isOvercard', 'Two Overcards': 'isTwoOvercards',
   'Overcard And Middle Card': 'isOvercardAndMiddleCard', 'Overcard And Undercard': 'isOvercardAndUndercard',
   'Two Middle Cards': 'isTwoMiddleCards', 'Middle And Undercard': 'isMiddleAndUndercard',
-  'Two Undercards': 'isTwoUndercards'
+  'Two Undercards': 'isTwoUndercards',
+  // Board texture (poker-extval 6.1)
+  'Board Paired': 'isBoardPaired'
 };
 
 // Flag names accepted from earlier versions of this library

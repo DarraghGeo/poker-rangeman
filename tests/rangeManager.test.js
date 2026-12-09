@@ -3585,3 +3585,31 @@ describe('combo weights', () => {
     });
   });
 });
+
+describe('Paired boards (poker-extval 6.1)', () => {
+  const board995 = ['9s', '9h', '5d'];
+  const pairsOf = hands => [...new Set(hands.map(h => [h[0], h[2]].sort().join('')))].sort();
+
+  it('Bottom Pair takes a hole card pairing the bottom card beside the board pair', async () => {
+    const rm = new RangeManager('A5s,KQs,KK');
+    const hands = (await rm.makesHand(['Bottom Pair'], board995)).toArray();
+    expect(hands.length).toBeGreaterThan(0);
+    expect(hands.every(h => h[0] === 'A' && h[2] === '5')).toBe(true);
+  });
+
+  it('Overpair, Middling Pair and Underpair take pocket pairs beside the board pair', async () => {
+    const rm = new RangeManager('KK,77,33,AKs');
+    expect(pairsOf((await rm.makesHand(['Overpair'], board995)).toArray())).toEqual(['KK']);
+    expect(pairsOf((await rm.makesHand(['Middling Pair'], board995)).toArray())).toEqual(['77']);
+    expect(pairsOf((await rm.makesHand(['Underpair'], board995)).toArray())).toEqual(['33']);
+  });
+
+  it('Board Paired holds every combo on a paired board and none on an unpaired one', async () => {
+    const rm = new RangeManager('KK,AKs,72o');
+    const total = rm.toArray().length;
+    expect((await rm.makesHand(['Board Paired'], board995)).toArray().length).toBe(total);
+    expect((await rm.makesHand(['isBoardPaired'], ['9s', '8h', '5d'])).toArray().length).toBe(0);
+    // Its key cards are board cards, so no hole card ever hits it
+    expect((await rm.hitsHand(['Board Paired'], board995)).toArray().length).toBe(0);
+  });
+});
